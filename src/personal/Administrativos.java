@@ -9,46 +9,47 @@ package personal;
  * @author chach
  */
 public class Administrativos extends Personal {
-    // Atributos específicos
     private String departamento;
-    private double salario;
+    private String jornada;
     
-    // Constructor vacío
     public Administrativos() {
         super();
     }
     
-    // Constructor con parámetros
-    public Administrativos(String nombre, String apellido, String cedula, String correo, String telefono, String departamento, double salario) {
-        super(nombre, apellido, cedula, correo, telefono);
+    public Administrativos(String nombre, String apellido, String cedula, String correo, String telefono, int totalHijos, int hijosMenoresEdad, String departamento, String jornada) {
+        super(nombre, apellido, cedula, correo, telefono, totalHijos, hijosMenoresEdad);
         this.departamento = departamento;
-        this.salario = salario;
+        this.jornada = jornada;
     }
     
-    // Getters y Setters
-    public String getDepartamento() {
-        return departamento;
-    }
+    public String getDepartamento() { return departamento; }
+    public void setDepartamento(String departamento) { this.departamento = departamento; }
+
+    public String getJornada() { return jornada; }
+    public void setJornada(String jornada) { this.jornada = jornada; }
     
-    public void setDepartamento(String departamento) {
-        this.departamento = departamento;
-    }
-    
-    public double getSalario() {
-        return salario;
-    }
-    
-    public void setSalario(double salario) {
-        this.salario = salario;
+    // Lógica del cálculo de sueldo
+    public double calcularSueldo() {
+        double sueldo = 850.0;
+        
+        if (jornada.equalsIgnoreCase("matutina") || jornada.equalsIgnoreCase("vespertina")) {
+            sueldo += 3.5; 
+        }
+        
+        // Bonificaciones por hijos
+        sueldo += (getTotalHijos() * 20);
+        sueldo += (getHijosMenoresEdad() * 15);
+        
+        return sueldo;
     }
   
     @Override
     public void imprimir() {
         super.imprimir();
-        System.out.println("=== ADMINISTRATIVO ===");
+        System.out.println(" ADMINISTRATIVO ");
         System.out.println("Departamento: " + departamento);
-        System.out.println("Salario: $" + salario);
+        System.out.println("Jornada: " + jornada);
+        System.out.println("Sueldo a recibir: $" + calcularSueldo());
         System.out.println();
     }
 }
-

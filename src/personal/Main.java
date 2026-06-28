@@ -10,51 +10,39 @@ package personal;
  */
 public class Main {
     public static void main(String[] args) {
-        // Operativos
-        Operativos operativos = new Operativos();
+        // Instancia del gestor
+        GestionPersonal gestor = new GestionPersonal();
        
+        // Personal común (sin roles específicos asignados para el cálculo)
+        Personal p1 = new Personal("Becan", "Sandoval", "1005896749", "becan@email.com", "0987654321", 0, 0);
         
-        // Personal
-        Personal p1 = new Personal("Becan", "Sandoval", "1005896749", "becan@email.com", "0987654321");
-        Personal p2 = new Personal("David", "Pupiales", "1005742364", "david@email.com", "0912345678");
+        // Administrativos: (..., totalHijos, hijosMenores, departamento, jornada)
+        Administrativos a1 = new Administrativos("Carlos", "Sandoval", "1005236149", "carlos@email.com", "0958711236", 2, 1, "Recursos Humanos", "matutina"); 
+        // Sueldo esperado: 850 (base) + 3.5 (jornada) + 40 (2 hijos) + 15 (1 menor) = 908.5
         
-        // Administrativos
-        Administrativos a1 = new Administrativos("Carlos", "Sandoval", "1005236149", "carlos@email.com", "0958711236", "Recursos Humanos", 920);
+        Administrativos a2 = new Administrativos("Luis", "Ortiz", "1005237134", "luis@email.com", "0987456213", 0, 0, "Contabilidad", "vespertina");
+        // Sueldo esperado: 850 + 3.5 = 853.5
+
+        // Operativos: (..., totalHijos, hijosMenores, area)
+        Operativos o1 = new Operativos("Javier", "Sandoval", "1005271845", "javier@email.com", "0985123674", 1, 1, "campo");
+        // Sueldo esperado: 920 (base) + 10 (campo) + 20 (1 hijo) + 15 (1 menor) = 965.0
         
-        Administrativos a2 = new Administrativos("Luis", "Ortiz", "1005237134", "luis@email.com", "0987456213", "Contabilidad", 900);
-        
-        Administrativos a3 = new Administrativos("Javier", "Sandoval", "1005271845", "javier@email.com", "0985123674", "Recursos Humanos", 935);
-        
-        // Agregar personal
+        // Agregar personal al gestor
         System.out.println("--- Agregando personas ---");
-        operativos.getClass Personal = (p1);
-        operativos.agregarPersonal(p2);
-        operativos.agregarAdministrativos(a1);
-        operativos.agregarAdministrativos(a2);
-        operativos.agregarAdministrativos(a3);
+        gestor.agregarPersona(p1);
+        gestor.agregarAdministrativo(a1);
+        gestor.agregarAdministrativo(a2);
+        gestor.agregarOperativo(o1);
         
-        // Listar personal
-        Operativos.listarPersonal();
+        // Listar toda la organización
+        gestor.listarPersonas();
         
-        // Listar administrativos
-        Operativos.listarAdministrativos();
-        
-        // Mostrar estadísticas
-        Operativos.mostrarEstadisticas();
-        
-        // Buscar por cédula
-        System.out.println("--- Buscando persona con cédula 1111111111 ---");
-        Personal encontrada = operativos.buscarPorCedula("1111111111");
-        if (encontrada != null) {
-            encontrada.imprimir();
-        }
+        // Mostrar estadísticas de la nómina
+        gestor.mostrarEstadisticas();
         
         // Contar por departamento
         System.out.println("--- Conteo por departamento ---");
-        int conteoRH = Operativos.contarPorDepartamento("Recursos Humanos");
+        int conteoRH = gestor.contarPorDepartamento("Recursos Humanos");
         System.out.println("Personas en Recursos Humanos: " + conteoRH);
-        System.out.println("Nómina total de administrativos: $" + Operativos.calcularNominaTotal());
-        System.out.println();
     }
 }
-
